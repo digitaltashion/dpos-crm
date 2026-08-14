@@ -1,0 +1,43 @@
+/* =========================================================
+   Glowdesk — Print styles
+   Used when printing a bill receipt (window.print()). Hides
+   the app chrome and renders #receipt-node at a width that
+   matches common thermal paper rolls (80mm ≈ 302px @ 96dpi).
+   Toggle the narrower 58mm width by adding class "w58" to
+   body from JS if a shop uses the smaller roll size.
+   ========================================================= */
+
+@media print {
+  @page { margin: 4mm; }
+
+  body * { visibility: hidden; }
+
+  #receipt-node, #receipt-node *, #print-section, #print-section * { visibility: visible; }
+
+  #receipt-node {
+    position: absolute;
+    left: 0; top: 0;
+    width: 302px; /* 80mm roll */
+    max-width: 302px;
+    border: none;
+    box-shadow: none;
+    padding: 6px 4px;
+  }
+
+  #print-section {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+  }
+
+  body.w58 #receipt-node {
+    width: 219px; /* 58mm roll */
+    max-width: 219px;
+    font-size: 11px;
+  }
+
+  .topbar, .bottom-nav, .fab, .overlay, .sheet, #checkout-btn,
+  .btn, .badge { display: none !important; }
+}

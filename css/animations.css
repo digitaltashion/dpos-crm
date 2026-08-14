@@ -1,0 +1,43 @@
+/* =========================================================
+   Glowdesk — Animations
+   ========================================================= */
+
+.fade-in { animation: fadeIn var(--dur-2) var(--ease-decel); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.pop-in { animation: popIn var(--dur-2) var(--ease-decel); }
+@keyframes popIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+
+.slide-up { animation: slideUp var(--dur-3) var(--ease-decel); }
+@keyframes slideUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform: translateY(0); } }
+
+.stagger > * { animation: slideUp var(--dur-2) var(--ease-decel) both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(6) { animation-delay: 150ms; }
+.stagger > *:nth-child(n+7) { animation-delay: 170ms; }
+
+.spin { animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+.scanner-frame { position: relative; overflow: hidden; }
+.scanner-line { position: absolute; left: 6%; right: 6%; height: 2px; background: var(--c-brass); box-shadow: 0 0 8px var(--c-brass); animation: scanMove 1.8s ease-in-out infinite; }
+@keyframes scanMove { 0% { top: 8%; } 50% { top: 88%; } 100% { top: 8%; } }
+
+.toast-enter { animation: toastIn var(--dur-2) var(--ease-decel); }
+@keyframes toastIn { from { opacity:0; transform: translateY(-12px); } to { opacity:1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
